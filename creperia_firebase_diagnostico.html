@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pedidos · Crepería</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#faf5ef;--card:#fff;--line:#eadfd3;--txt:#2a1d15;--mut:#7a695c;--pri:#a8481a;--pri-t:#fff;--ok:#2e7d32;--bad:#c62828;--chip:#f4e8db;--sh:0 1px 2px #3a1f0e14,0 6px 18px #3a1f0e0d;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17110d;--card:#231a14;--line:#3e3026;--txt:#f4eae1;--mut:#b4a294;--pri:#e0814a;--pri-t:#1b0f08;--ok:#6cc070;--bad:#ef7373;--chip:#33261d;--sh:none;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#17110d;--card:#231a14;--line:#3e3026;--txt:#f4eae1;--mut:#b4a294;--pri:#e0814a;--pri-t:#1b0f08;--ok:#6cc070;--bad:#ef7373;--chip:#33261d;--sh:none;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.5 "DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+h1,h2,h3{font-family:Fraunces,Georgia,"Times New Roman",serif;margin:0;line-height:1.2}
+h1{font-size:1.6rem}h2{font-size:1.2rem;margin-bottom:10px}h3{font-size:1.05rem;margin-bottom:6px}
+.wrap{max-width:1080px;margin:0 auto;padding:20px 16px 40px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.brand{display:flex;align-items:center;gap:10px;font-family:Fraunces,Georgia,serif;font-weight:700;font-size:1.15rem}
+.mark{width:34px;height:34px;border-radius:10px;background:var(--pri);color:var(--pri-t);display:grid;place-items:center;font-weight:700}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--sh)}
+.grid{display:grid;gap:14px}.cols{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}.two{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:start}
+@media (max-width:760px){.two{grid-template-columns:1fr}}
+.btn{border:0;border-radius:12px;background:var(--pri);color:var(--pri-t);padding:11px 18px;font-weight:700;cursor:pointer;min-height:46px}
+.btn.alt{background:transparent;color:var(--pri);border:1.5px solid var(--pri)}.btn.ok{background:var(--ok);color:#fff}.btn.bad{background:var(--bad);color:#fff}
+.btn:disabled{opacity:.4;cursor:not-allowed}.btn.sm{padding:6px 12px;min-height:36px;font-size:.9rem}.btn.full{width:100%}
+input,select,textarea{width:100%;padding:11px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg)}
+input:focus,select:focus,textarea:focus,.btn:focus-visible,.opt:focus-visible,.tab:focus-visible{outline:2px solid var(--pri);outline-offset:1px}
+label{display:block;font-size:.85rem;font-weight:500;color:var(--mut);margin:12px 0 4px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.mut{color:var(--mut);font-size:.92rem}.price{color:var(--pri);font-weight:700}.big{font-family:Fraunces,Georgia,serif;font-size:1.9rem;font-weight:700;color:var(--pri)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.tab{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:8px 16px;cursor:pointer;font-weight:500}
+.tab[aria-selected=true]{background:var(--pri);color:var(--pri-t);border-color:var(--pri)}
+.item{padding:12px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}
+.qty{display:flex;align-items:center;gap:10px}.qty b{min-width:20px;text-align:center}
+.badge{display:inline-block;border-radius:999px;padding:2px 11px;font-size:.78rem;font-weight:700;background:var(--chip)}
+.s-POR_CONFIRMAR{background:#e1d5f5;color:#4a2a82}.s-PENDIENTE{background:#eee;color:#444}.s-EN_PREPARACION{background:#ffe0b2;color:#8a4b00}.s-LISTA{background:#c8e6c9;color:#1b5e20}.s-ENTREGADA{background:#bbdefb;color:#0d47a1}.s-CANCELADA{background:#ffcdd2;color:#b71c1c}
+.note{background:#fff3cd;color:#664d03;border-radius:10px;padding:6px 10px;margin:6px 0;font-weight:500}
+.banner{background:var(--chip);border-radius:12px;padding:9px 14px;font-size:.88rem;margin-bottom:14px}
+.hello{display:flex;align-items:center;gap:14px;border-left:6px solid var(--me);margin-bottom:14px}
+.avatar{width:50px;height:50px;border-radius:50%;background:var(--me);color:#fff;display:grid;place-items:center;font:700 1.4rem Fraunces,Georgia,serif;flex:none}
+.steps{list-style:none;display:flex;gap:6px;padding:0;margin:0 0 14px;flex-wrap:wrap}
+.steps li{display:flex;align-items:center;gap:8px;font-size:.88rem;color:var(--mut);flex:1;min-width:120px}
+.steps span{width:26px;height:26px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-weight:700;flex:none}
+.steps .on{color:var(--txt);font-weight:700}.steps .on span{background:var(--me);border-color:var(--me);color:#fff}.steps .done span{background:var(--ok);border-color:var(--ok);color:#fff}
+.guide{border-left:4px solid var(--me);background:var(--chip);border-radius:0 12px 12px 0;padding:10px 14px;margin-bottom:14px;font-weight:500}
+.opts{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+.opt{text-align:left;border:1.5px solid var(--line);background:var(--card);border-radius:14px;padding:14px;cursor:pointer;display:grid;gap:2px}
+.opt.sel{border-color:var(--me);box-shadow:0 0 0 2px var(--me) inset}
+.panel{border:1.5px dashed var(--line);border-radius:14px;padding:14px;margin-top:14px}
+.callout{background:var(--chip);border-radius:10px;padding:10px 12px;margin:8px 0}
+.kv{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--line)}.kv:last-child{border:0}
+.miss{margin:8px 0 0;padding-left:18px;color:var(--bad);font-size:.88rem}
+.spin{width:44px;height:44px;border-radius:50%;border:4px solid var(--line);border-top-color:var(--me);animation:sp 1s linear infinite;margin:6px auto 12px}
+@keyframes sp{to{transform:rotate(360deg)}}@media (prefers-reduced-motion:reduce){.spin{animation-duration:3s}}
+.tl{display:flex;gap:6px;margin:14px 0}.tl div{flex:1;text-align:center;font-size:.8rem;color:var(--mut)}.tl i{display:block;height:6px;border-radius:3px;background:var(--line);margin-bottom:6px}.tl .on{color:var(--txt);font-weight:700}.tl .on i{background:var(--ok)}
+.center{text-align:center}
+.thumb{width:64px;height:64px;border-radius:12px;overflow:hidden;background:var(--chip);flex:none;display:grid;place-items:center;font:700 1.4rem Fraunces,Georgia,serif;color:var(--pri)}.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+[hidden]{display:none!important}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#2a1d15;color:#fff;padding:12px 18px;border-radius:12px;z-index:9;max-width:90vw}
+.modal{position:fixed;inset:0;background:#0007;display:flex;align-items:center;justify-content:center;padding:16px;z-index:8}.modal .card{width:min(380px,100%)}
+.login{max-width:430px;margin:7vh auto 0}.login .card{margin-top:14px}
+.err{color:var(--bad);font-size:.88rem;min-height:1.2em;margin-top:6px}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import { initializeFirestore, persistentLocalCache, persistentMultipleTabManager, collection, doc, getDoc, onSnapshot, query, where, updateDoc, runTransaction } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+// Cada producto: [nombre, precio, ruta de la imagen]. La imagen se muestra como
+// <img src="ruta/de/la/imagen.webp" alt="Nombre del producto">. Cambia la ruta de cada producto;
+// si la ruta está vacía o no carga, se muestra un recuadro con la inicial.
+const MENU = {
+  "Crepas dulces": [["Crepa Nutella",50,"https://www.nutella.com/es/sites/nutella20_es/files/styles/scale_width_970/public/2024-11/nutella_natale2024_banners_1920x1277_crepes.jpg?t=1792741195"],["Crepa Cajeta",50,"https://cdn7.kiwilimon.com/recetaimagen/285/400x400/2673.jpg.webp"],["Crepa Fresa con crema",55,"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ47tg-icBYQg9KkTKZofdTKPeP093rydpaHyk4IFWAmN8DwS1omU18deB-&s=10"],["Crepa Plátano y miel",52,"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRVoq2LyNCfwZUjYt93-2i11oA-wf24XOLRVGJ3Lyv-kiYlu2v8V2nUvg8a&s=10"],["Crepa Lechera y nuez",55,"https://creps33.mx/wp-content/uploads/Lechera-nuez-philadelphia.jpg"]],
+  "Crepas saladas": [["Crepa Jamón y queso",55,"https://thumbs.dreamstime.com/b/deliciosa-crepe-de-jam%C3%B3n-y-queso-con-salsa-427937641.jpg"],["Crepa Champiñones",58,"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSXQfmSFwwaKasSOOoMHngSEDT0Wxq4YlU2KP9x1FKJO8s5Xlrdv9jjMTA&s=10"],["Crepa Pollo con crema",60,"https://www.lazarola.com/wp-content/uploads/DSC05147-copia-scaled.jpg"]],
+  "Bebidas": [["Café americano",30,"https://img.magnific.com/fotos-premium/taza-cafe-aromatico-granos-cafe_155608-297.jpg?semt=ais_hybrid&w=740&q=80"],["Jugo natural",35,"https://thumbs.dreamstime.com/b/zumo-de-naranja-natural-con-frutas-aislado-color-en-un-fondo-para-el-dise%C3%B1o-199441918.jpg"],["Refresco",25,"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSZtdGwFXoQn6zTK_3mxdxAavUCm-xXR-R9oOFZDIPJ-NXdSqwpBCNjpdTZ&s=10"]]
+};
+const PAGOS = { efectivo: "Efectivo", transferencia: "Transferencia", terminal: "Terminal (tarjeta)" };
+const ESTADOS = { PENDIENTE: "Pendiente", EN_PREPARACION: "En preparación", LISTA: "Lista", ENTREGADA: "Entregada", CANCELADA: "Cancelada" };
+const MOTIVOS = ["Error de captura", "Cliente canceló", "Sin ingredientes", "Otro"];
+
+// ====== Utilidades ======
+const $ = (s, r = document) => r.querySelector(s);
+function h(tag, attrs = {}, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k === "class") e.className = v;
+    else if (k.startsWith("on")) e.addEventListener(k.slice(2), v);
+    else if (v !== false && v != null) e.setAttribute(k, v);
+  }
+  for (const c of kids.flat()) { if (c == null || c === false) continue; e.append(c.nodeType ? c : document.createTextNode(String(c))); }
+  return e;
+}
+const money = n => "$" + Number(n).toFixed(2);
+const hoy = () => new Date().toLocaleDateString("en-CA");
+const hora = t => new Date(t).toLocaleTimeString("es-MX", { hour: "2-digit", minute: "2-digit" });
+function foto(src, alt) {
+  const box = h("div", { class: "thumb" }), ph = () => box.replaceChildren(h("span", {}, alt.slice(0, 1)));
+  if (!src) { ph(); return box; }
+  const im = h("img", { src, alt, loading: "lazy" }); im.addEventListener("error", ph); box.append(im); return box;
+}
+const badge = s => h("span", { class: "badge s-" + s }, ESTADOS[s] || s);
+const uid = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
+function toast(msg) { const t = h("div", { class: "toast", role: "status" }, msg); document.body.append(t); setTimeout(() => t.remove(), 3200); }
+function beep() { try { const a = new (window.AudioContext || window.webkitAudioContext)(), o = a.createOscillator(), g = a.createGain(); o.connect(g); g.connect(a.destination); o.frequency.value = 880; g.gain.value = .15; o.start(); o.stop(a.currentTime + .25); } catch (e) {} }
+function ask(title, opts) {
+  return new Promise(res => {
+    const sel = h("select", {}, opts.map(o => h("option", { value: o }, o)));
+    const m = h("div", { class: "modal" }, h("div", { class: "card" }, h("h2", {}, title), sel,
+      h("div", { class: "row", style: "margin-top:14px" },
+        h("button", { class: "btn alt", onclick: () => { m.remove(); res(null); } }, "Volver"),
+        h("button", { class: "btn bad", onclick: () => { m.remove(); res(sel.value); } }, "Confirmar"))));
+    document.body.append(m);
+  });
+}
+const topbar = right => h("div", { class: "top" }, h("div", { class: "brand" }, h("div", { class: "mark" }, "C"), "Crepería"), right || null);
+
+const safe = async fn => { try { await fn(); return true; } catch (e) { toast("No se pudo guardar. Revisa tu conexión o tus permisos."); return false; } };
+// ====== Firebase ======
+// Configuración de la app web copiada de la captura de Firebase Console.
+const firebaseConfig = {
+  apiKey: "AIzaSyAWdIGumz-8rMg3rTD0j4azPM56tJn7vAI",
+  authDomain: "creperia-81f90.firebaseapp.com",
+  projectId: "creperia-81f90",
+  storageBucket: "creperia-81f90.firebasestorage.app",
+  messagingSenderId: "769948149205",
+  appId: "1:769948149205:web:0a36f6ae90bafe8cbc095c",
+  measurementId: "G-FX0HZXHKLJ"
+};
+const SIN_CONFIG = firebaseConfig.apiKey.startsWith("PEGA");
+let auth = null, db = null;
+if (!SIN_CONFIG) {
+  const fb = initializeApp(firebaseConfig);
+  auth = getAuth(fb);
+  db = initializeFirestore(fb, { localCache: persistentLocalCache({ tabManager: persistentMultipleTabManager() }) });
+}
+
+// ====== Capa de datos (Cloud Firestore en tiempo real) ======
+let orders = [], unsub = null, diaSub = null; const subs = new Set();
+const emit = () => subs.forEach(f => f(orders));
+function suscribir() {
+  if (unsub) unsub(); diaSub = hoy();
+  unsub = onSnapshot(query(collection(db, "pedidos"), where("dia", "==", diaSub)),
+    s => { orders = s.docs.map(d => ({ ...d.data(), id: d.id })).sort((a, b) => a.creado - b.creado); emit(); },
+    () => toast("No se pudieron leer los pedidos. Revisa tu sesión."));
+}
+setInterval(() => { if (auth && auth.currentUser && hoy() !== diaSub) suscribir(); }, 60000);   // reinicia al cambiar de día
+const store = {
+  update: (id, p) => updateDoc(doc(db, "pedidos", id), p),
+  // Folio consecutivo por día (se reinicia en #001 cada día), asignado de forma atómica.
+  crear: o => runTransaction(db, async tx => {
+    const ref = doc(db, "contadores", o.dia), s = await tx.get(ref), n = (s.exists() ? s.data().n : 0) + 1, folio = "#" + String(n).padStart(3, "0");
+    tx.set(ref, { n }); tx.set(doc(db, "pedidos", o.id), { ...o, folio }); return folio;
+  })
+};
+const app = $("#app");
+
+// ====== Inicio de sesión (Firebase Authentication) ======
+function login() {
+  subs.clear(); app.replaceChildren();
+  const email = h("input", { type: "email", placeholder: "correo@ejemplo.com", autocomplete: "username" });
+  const pass = h("input", { type: "password", placeholder: "Contraseña", autocomplete: "current-password" });
+  const err = h("div", { class: "err", role: "alert" }), btn = h("button", { class: "btn full", style: "margin-top:10px" }, "Entrar");
+  const entrar = async () => {
+    if (!email.value.trim() || !pass.value) { err.textContent = "Escribe tu correo y tu contraseña."; return; }
+    btn.disabled = true; err.textContent = "";
+    try { await signInWithEmailAndPassword(auth, email.value.trim(), pass.value); }
+    catch (e) {
+      console.error("Error de inicio de sesión:", e.code, e.message);
+      btn.disabled = false;
+      pass.value = "";
+      err.textContent = "Error de Firebase: " + (e.code || e.message || "error desconocido");
+    }
+  };
+  btn.addEventListener("click", entrar); pass.addEventListener("keydown", e => { if (e.key === "Enter") entrar(); });
+  app.append(h("div", { class: "login" }, topbar(), h("h1", {}, "Acceso al local"), h("p", { class: "mut" }, "Solo el cocinero y el administrador pueden entrar."),
+    h("div", { class: "card" }, h("label", {}, "Correo"), email, h("label", {}, "Contraseña"), pass, err, btn)));
+}
+
+// ====== Local (cocinero / administrador) ======
+function local(rol) {
+  subs.clear(); app.replaceChildren();
+  let vista = "pedidos"; const body = h("div"), tabs = h("div", { class: "tabs" });
+  const cobro = o => "Cobrar " + money(o.total) + " · " + PAGOS[o.pago] + (o.pago === "efectivo" && o.recibido != null ? " · recibido " + money(o.recibido) + " · cambio " + money(o.cambio) : "");
+  function card(o) {
+    const acc = [];
+    if (o.estado === "PENDIENTE") acc.push(h("button", { class: "btn sm", onclick: () => safe(() => store.update(o.id, { estado: "EN_PREPARACION" })) }, "Preparar"));
+    if (o.estado === "EN_PREPARACION") acc.push(h("button", { class: "btn ok sm", onclick: () => safe(() => store.update(o.id, { estado: "LISTA" })) }, "Marcar listo"));
+    if (o.estado === "LISTA") acc.push(h("button", { class: "btn sm", onclick: () => safe(() => store.update(o.id, { estado: "ENTREGADA" })) }, "Entregar"));
+    if (o.estado === "PENDIENTE" && rol === "admin") acc.push(h("button", { class: "btn bad sm", onclick: async () => { const m = await ask("Motivo de cancelación", MOTIVOS); if (m) safe(() => store.update(o.id, { estado: "CANCELADA", motivo: m })); } }, "Cancelar"));
+    return h("div", { class: "card" }, h("div", { class: "row" }, h("b", { style: "font-size:1.3rem" }, o.folio), badge(o.estado)),
+      h("div", { class: "mut" }, o.cliente + " · " + hora(o.creado)),
+      h("div", { style: "margin:8px 0" }, o.items.map(i => h("div", {}, i.q + " × " + i.n))),
+      o.notas ? h("div", { class: "note" }, "Nota: " + o.notas) : null,
+      h("div", { class: "price" }, cobro(o)),
+      o.motivo ? h("div", { class: "mut" }, "Motivo: " + o.motivo) : null,
+      acc.length ? h("div", { class: "row", style: "margin-top:10px;justify-content:flex-start;flex-wrap:wrap" }, acc) : null);
+  }
+  function pedidos(os) {
+    const d = os.filter(o => o.dia === hoy());
+    const col = (t, est) => { const l = d.filter(o => est.includes(o.estado)); return h("div", {}, h("h2", {}, t + " (" + l.length + ")"), h("div", { class: "grid" }, l.length ? l.map(card) : h("p", { class: "mut" }, "Sin pedidos."))); };
+    const hist = d.filter(o => ["ENTREGADA", "CANCELADA"].includes(o.estado)).reverse();
+    return [h("div", { class: "grid cols" }, col("Pendientes", ["PENDIENTE"]), col("En preparación", ["EN_PREPARACION"]), col("Listos", ["LISTA"])),
+      rol === "admin" ? h("div", { style: "margin-top:20px" }, h("h2", {}, "Historial de hoy (" + hist.length + ")"), h("div", { class: "grid cols" }, hist.map(card))) : null];
+  }
+  // Nueva orden (solo administrador)
+  const N = { tab: Object.keys(MENU)[0], cart: {}, cliente: "", pago: "", recibido: "", notas: "" };
+  const precio = n => Object.values(MENU).flat().find(x => x[0] === n)[1];
+  const totalN = () => Object.entries(N.cart).reduce((s, [n, q]) => s + q * precio(n), 0);
+  function nueva() {
+    const wrap = h("div", { class: "grid two" });
+    const setQ = (n, d) => { N.cart[n] = Math.max(0, (N.cart[n] || 0) + d); if (!N.cart[n]) delete N.cart[n]; wrap.replaceWith(nueva()); };
+    const inp = (label, key, o = {}) => { const i = o.area ? h("textarea", { rows: 2, maxlength: 120, placeholder: o.ph || "" }) : h("input", { type: o.type || "text", maxlength: 40, placeholder: o.ph || "", step: "0.5", min: "0" }); i.value = N[key];
+      i.addEventListener("input", () => { N[key] = i.value; refresh(); }); return h("div", {}, h("label", {}, label), i); };
+    const sel = h("select", {}, h("option", { value: "" }, "Selecciona"), Object.entries(PAGOS).map(([k, v]) => h("option", { value: k }, v))); sel.value = N.pago;
+    sel.addEventListener("change", () => { N.pago = sel.value; wrap.replaceWith(nueva()); });
+    const btn = h("button", { class: "btn full", style: "margin-top:14px" }, "Registrar pedido"), ul = h("ul", { class: "miss" });
+    const faltan = () => { const m = []; if (!Object.keys(N.cart).length) m.push("agrega al menos un producto"); if (!N.pago) m.push("selecciona la forma de pago");
+      if (N.pago === "efectivo" && N.recibido !== "" && Number(N.recibido) < totalN()) m.push("el efectivo recibido no alcanza para el total"); return m; };
+    function refresh() { const m = faltan(); btn.disabled = m.length > 0; ul.replaceChildren(...m.map(x => h("li", {}, "Falta: " + x)));
+      const c = $("#cambio"); if (c) c.textContent = N.recibido !== "" && Number(N.recibido) >= totalN() ? "Cambio a entregar: " + money(Number(N.recibido) - totalN()) : ""; }
+    btn.addEventListener("click", async () => {
+      const d = hoy(), t = totalN(), rec = N.pago === "efectivo" && N.recibido !== "" ? Number(N.recibido) : null;
+      const o = { id: uid(), dia: d, creado: Date.now(), cliente: N.cliente.trim() || "Mostrador", items: Object.entries(N.cart).map(([n, q]) => ({ n, q, p: precio(n) })),
+        total: t, pago: N.pago, recibido: rec, cambio: rec != null ? rec - t : null, notas: N.notas.trim(), estado: "PENDIENTE", motivo: "" };
+      let folio; if (await safe(async () => { folio = await store.crear(o); })) { toast("Pedido " + folio + " enviado a cocina"); N.cart = {}; N.cliente = ""; N.pago = ""; N.recibido = ""; N.notas = ""; wrap.replaceWith(nueva()); }
+    });
+    wrap.append(
+      h("div", {}, h("div", { class: "tabs", role: "tablist" }, Object.keys(MENU).map(t => h("button", { class: "tab", role: "tab", "aria-selected": String(t === N.tab), onclick: () => { N.tab = t; wrap.replaceWith(nueva()); } }, t))),
+        h("div", { class: "card" }, MENU[N.tab].map(([n, p, img]) => h("div", { class: "item row" }, h("div", { class: "row", style: "justify-content:flex-start;gap:12px" }, foto(img, n), h("div", {}, h("div", {}, n), h("div", { class: "price" }, money(p)))),
+          h("div", { class: "qty" }, h("button", { class: "btn alt sm", "aria-label": "Quitar " + n, onclick: () => setQ(n, -1) }, "−"), h("b", {}, N.cart[n] || 0), h("button", { class: "btn sm", "aria-label": "Agregar " + n, onclick: () => setQ(n, 1) }, "+")))))),
+      h("div", { class: "card" }, h("h2", {}, "Nueva orden"),
+        Object.entries(N.cart).map(([n, q]) => h("div", { class: "kv" }, h("span", {}, q + " × " + n), h("span", {}, money(q * precio(n))))),
+        h("div", { class: "row", style: "margin:10px 0" }, h("b", {}, "Total"), h("span", { class: "big" }, money(totalN()))),
+        inp("Nombre del cliente (opcional)", "cliente", { ph: "Mostrador" }), inp("Observaciones para cocina", "notas", { area: true, ph: "Ej. sin azúcar glass" }),
+        h("label", {}, "Forma de pago"), sel, N.pago === "efectivo" ? [inp("Efectivo recibido (opcional)", "recibido", { type: "number" }), h("div", { id: "cambio", class: "price", style: "margin-top:6px" })] : null,
+        btn, ul));
+    refresh(); return wrap;
+  }
+  function corte(os) {
+    const d = os.filter(o => o.dia === hoy()), v = d.filter(o => o.estado !== "CANCELADA");
+    const sum = k => v.filter(o => o.pago === k).reduce((s, o) => s + o.total, 0);
+    const box = (t, k, s) => h("div", { class: "card" }, h("div", { class: "mut" }, t), h("div", { class: "big" }, money(sum(k))), h("div", { class: "mut" }, s + " · " + v.filter(o => o.pago === k).length + " pedidos"));
+    return [h("div", { class: "grid cols" }, box("Debe haber en caja", "efectivo", "Efectivo"), box("Debe haber en el banco", "transferencia", "Transferencias"), box("Cobrado en terminal", "terminal", "Tarjeta")),
+      h("div", { class: "card", style: "margin-top:14px" }, h("div", { class: "row" }, h("b", {}, "Total vendido hoy"), h("span", { class: "big" }, money(v.reduce((s, o) => s + o.total, 0)))),
+        h("div", { class: "mut" }, v.length + " pedidos válidos · " + (d.length - v.length) + " cancelados · " + v.filter(o => o.estado === "ENTREGADA").length + " entregados"))];
+  }
+  const VISTAS = rol === "admin" ? [["pedidos", "Pedidos"], ["nueva", "Nueva orden"], ["corte", "Corte de caja"]] : [["pedidos", "Pedidos"]];
+  function drawTabs() { tabs.replaceChildren(...VISTAS.map(([k, t]) => h("button", { class: "tab", "aria-selected": String(vista === k), onclick: () => { vista = k; drawTabs(); render(orders, true); } }, t))); }
+  let seen = null;
+  function render(os, force) {
+    if (seen && os.some(o => o.estado === "PENDIENTE" && !seen.has(o.id))) { beep(); if (rol === "cocinero") toast("Nuevo pedido recibido"); }
+    seen = new Set(os.map(o => o.id));
+    if (vista === "nueva") { if (force || !body.firstChild) body.replaceChildren(nueva()); return; }   // no reconstruir el formulario mientras se escribe
+    body.replaceChildren(...(vista === "pedidos" ? pedidos(os) : corte(os)).filter(Boolean));
+  }
+  subs.add(render);
+  const modo = h("div", { class: "banner", id: "offline", hidden: true }, "Sin conexión: los cambios de estado se guardan y se envían al reconectar. Para registrar pedidos nuevos se necesita conexión.");
+  app.append(topbar(h("div", { class: "row" }, h("span", { class: "mut" }, rol === "admin" ? "Administrador" : "Cocinero"), h("button", { class: "btn alt sm", onclick: () => signOut(auth) }, "Salir"))), modo, tabs, body);
+  drawTabs(); render(orders, true);
+}
+
+// ====== Arranque ======
+if (SIN_CONFIG) {
+  app.append(h("div", { class: "login" }, topbar(), h("div", { class: "card" }, h("h2", {}, "Falta configurar Firebase"), h("p", { class: "mut" }, "Pega tu firebaseConfig al inicio del script de este archivo (busca firebaseConfig). Los pasos completos están en LEEME.md."))));
+} else {
+  app.append(h("div", { class: "login" }, h("p", { class: "mut" }, "Cargando...")));
+  const aviso = () => { const b = $("#offline"); if (b) b.hidden = navigator.onLine; };
+  window.addEventListener("online", aviso); window.addEventListener("offline", aviso);
+  onAuthStateChanged(auth, async user => {
+    if (unsub) { unsub(); unsub = null; } orders = [];
+    if (!user) { login(); return; }
+    let rol = null;
+    try { const r = await getDoc(doc(db, "usuarios", user.uid)); rol = r.exists() ? r.data().rol : null; } catch (e) {}
+    if (rol !== "admin" && rol !== "cocinero") { await signOut(auth); login(); toast("Esta cuenta no tiene un rol asignado."); return; }
+    suscribir(); local(rol); aviso();
+  });
+}
+</script>
+</body>
+</html>
